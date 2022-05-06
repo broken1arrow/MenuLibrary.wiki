@@ -253,7 +253,7 @@ public class MenuUpdateTime extends MenuHolder {
 			@Override
 			public ItemStack getItem() {
 				//Item you want this button return.
-				return new ItemStack(Material.CHORUS_FRUIT);
+				return null;
 			}
 		};
 
@@ -275,16 +275,7 @@ public class MenuUpdateTime extends MenuHolder {
 
 			@Override
 			public ItemStack getItem() {
-				LocalDateTime myObj = LocalDateTime.now();
-
-				DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("HH:mm:ss:SSSS");
-				String formattedDate = myObj.format(myFormatObj);
-				//Item you want this button return.
-				ItemStack itemStack = new ItemStack(Material.CHORUS_FRUIT);
-				ItemMeta meta = itemStack.getItemMeta();
-				meta.setDisplayName("time " + formattedDate);
-				itemStack.setItemMeta(meta);
-				return itemStack;
+				return new ItemStack(Material.CHORUS_FRUIT);
 			}
 		};
 		exampleFillSlots = new MenuButton() {
@@ -306,13 +297,7 @@ public class MenuUpdateTime extends MenuHolder {
 			@Override
 			public ItemStack getItem(Object object) {
 				if (object instanceof EntityType) {
-					LocalDateTime myObj = LocalDateTime.now();
-					DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("HH:mm:ss:SSSS");
-					String formattedDate = myObj.format(myFormatObj);
 					ItemStack itemStack = new ItemStack(inventoryMain.getInstance().getMobList().makeSpawnEggs((EntityType) object));
-					ItemMeta meta = itemStack.getItemMeta();
-					meta.setDisplayName(itemStack.getType().name().toLowerCase() + "  " + formattedDate);
-					itemStack.setItemMeta(meta);
 					return itemStack;
 				}
 				return null;
