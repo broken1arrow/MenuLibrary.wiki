@@ -191,23 +191,23 @@ public class PagedMenu extends MenuHolder {
 	}
 
 	@Override
-	public ItemStack getFillItemsAt(Object o) {
-		return listOfObjects.getItem(o);
+	public MenuButton getFillButtonAt(Object o) {
+		return listOfObjects;
 	}
 
 	@Override
-	public ItemStack getItemAt(int slot) {
+	public MenuButton getButtonAt(int slot) {
 
                 if (slot == 36)
-	                return removeAllPlayers.getItem();
+	                return removeAllPlayers;
                 if (slot == 37)
-	                return addPlayers.getItem();
+	                return addPlayers;
 		if (slot == 38)
-			return forward.getItem();
+			return forward;
 		if (slot == 35)
-			return previous.getItem();
+			return previous;
 		if (slot == 44)
-			return backButton.getItem();
+			return backButton;
 
 		return null;
 	}
@@ -340,23 +340,23 @@ public class MenuUpdateTime extends MenuHolder {
 	}
 
 	@Override
-	public ItemStack getFillItemsAt(Object o) {
-		return exampleFillSlots.getItem(o);
+	public MenuButton getFillButtonAt(Object o) {
+		return exampleFillSlots;
 	}
 
 	@Override
-	public ItemStack getItemAt(int slot) {
+	public MenuButton getButtonAt(int slot) {
 
 		if (slot == 1)
-			return examplebutton.getItem();
+			return examplebutton;
 		if (slot == 5)
-			return examplebutton1.getItem();
+			return examplebutton1;
 		if (slot == 7)
-			return examplebutton2.getItem();
+			return examplebutton2;
 		if (slot == 42)
-			return forward.getItem();
+			return forward;
 		if (slot == 38)
-			return previous.getItem();
+			return previous;
 		return null;
 	}
 }
