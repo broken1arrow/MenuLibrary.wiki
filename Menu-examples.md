@@ -3,69 +3,70 @@
 ```
 	public class MainMenu extends MenuHolder {
 
-		private final MenuButton examplebutton;
-		private final MenuButton examplebutton1;
-		private final MenuButton examplebutton2;
+	private final MenuButton examplebutton;
+	private final MenuButton examplebutton1;
+	private final MenuButton examplebutton2;
 
-		public MainMenu() {
-			super();
-			
-                        setMenuSize(45);
-			setTitle("menu titel");
+	public MainMenu() {
+		super();
 
-			examplebutton = new MenuButton() {
-				@Override
-				public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
-					//stuff you want to execute here, when clicking on item.
-				}
+		setMenuSize(45);
+		setTitle("menu titel");
 
-				@Override
-				public ItemStack getItem() {
+		examplebutton = new MenuButton() {
+			@Override
+			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
+				//stuff you want to execute here, when clicking on item.
+			}
 
-					//Item you want this button return. 
-					return null;
-				}
-			};
+			@Override
+			public ItemStack getItem() {
 
-			examplebutton1 = new MenuButton() {
-				@Override
-				public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
-					//stuff you want to execute here when clicking on item.
-				}
+				//Item you want this button return.
+				return null;
+			}
+		};
 
-				@Override
-				public ItemStack getItem() {
-					//Item you want this button return. 
-					return null;
-				}
-			};
+		examplebutton1 = new MenuButton() {
+			@Override
+			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
+				//stuff you want to execute here when clicking on item.
+			}
 
-			examplebutton2 = new MenuButton() {
-				@Override
-				public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
-					//stuff you want to execute here, when clicking on item.
-				}
+			@Override
+			public ItemStack getItem() {
+				//Item you want this button return.
+				return null;
+			}
+		};
 
-				@Override
-				public ItemStack getItem() {
-					//Item you want this button return. 
-					return null;
-				}
-			};
-		}
+		examplebutton2 = new MenuButton() {
+			@Override
+			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
+				//stuff you want to execute here, when clicking on item.
+			}
 
-		@Override
-		public ItemStack getItemAt(int slot) {
+			@Override
+			public ItemStack getItem() {
+				//Item you want this button return.
+				return null;
+			}
+		};
+	}
 
-			if (slot == 1)
-				return examplebutton.getItem();
-			if (slot == 5)
-				return examplebutton1.getItem();
-			if (slot == 7)
-				return examplebutton2.getItem();
+	@Override
+	public MenuButton getButtonAt(int slot) {
 
-			return null;
-		}
+		if (slot == 1)
+			return examplebutton;
+		if (slot == 5)
+			return examplebutton1;
+		if (slot == 7)
+			return examplebutton2;
+
+		return null;
+	}
+}
 ```
 ### Make severalpage menu
 
