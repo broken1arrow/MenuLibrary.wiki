@@ -70,6 +70,7 @@
 ```
 ### Make severalpage menu
 
+```
 public class PagedMenu extends MenuHolder {
 
 	private final MenuButton removeAllPlayers;
@@ -211,6 +212,8 @@ public class PagedMenu extends MenuHolder {
 
 		return null;
 	}
+}
+```
 ### Make menu with buttons some update when have it open.
 Option to update buttons while the menu is open, works on both paged menu and normal menu.
 ```
