@@ -1,14 +1,15 @@
 ### Make simple onepage menu
 
-```
-	public class MainMenu extends MenuHolder {
+```java
 
-	private final MenuButton examplebutton;
-	private final MenuButton examplebutton1;
-	private final MenuButton examplebutton2;
+public class MainMenu extends MenuHolder {
 
-	public MainMenu() {
-		super();
+        private final MenuButton examplebutton;
+        private final MenuButton examplebutton1;
+        private final MenuButton examplebutton2;
+
+                public MainMenu() {
+                super();
 
 		setMenuSize(45);
 		setTitle("menu titel");
