@@ -74,5 +74,5 @@ checkItemsInsideInventory.setBlacklistedItems(List)
 checkItemsInsideInventory.setSlotsToCheck(int...);
 // or use this method
 checkItemsInsideInventory.setSlotsToCheck(List);
-final Map<Integer, ItemStack> map = checkItemsInsideInventory.getItemsExceptBottomBar( inventory, player,false);
+final Map<Integer, ItemStack> map = checkItemsInsideInventory.getItemsOnSpecifiedSlots( Inventory, Player,boolean);
 ```
