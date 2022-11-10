@@ -74,5 +74,5 @@ You can also specify slots to check or all slots.
         checkItemsInsideInventory.setSlotsToCheck(int...);
         // or use this method
         checkItemsInsideInventory.setSlotsToCheck(List);
-	final Map<Integer, ItemStack> map = checkItemsInsideInventory.getItemsExceptBottomBar( menu, player,false);
+	final Map<Integer, ItemStack> map = checkItemsInsideInventory.getItemsExceptBottomBar( inventory, player,false);
 ```
