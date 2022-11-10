@@ -67,12 +67,12 @@ SendMsgDuplicatedItems.setDublicatedMessage("This item already exist inside the 
 This api also contains class were you can check items player add inside the inventory.
 You can also specify slots to check or all slots.
 ```java
-	final CheckItemsInsideInventory checkItemsInsideInventory = new CheckItemsInsideInventory();
-        // if you has blacklisted items players can't add to inventory
-        checkItemsInsideInventory.setBlacklistedItems(List)
-        // for set own slots to check
-        checkItemsInsideInventory.setSlotsToCheck(int...);
-        // or use this method
-        checkItemsInsideInventory.setSlotsToCheck(List);
-	final Map<Integer, ItemStack> map = checkItemsInsideInventory.getItemsExceptBottomBar( inventory, player,false);
+final CheckItemsInsideInventory checkItemsInsideInventory = new CheckItemsInsideInventory();
+// if you has blacklisted items players can't add to inventory
+checkItemsInsideInventory.setBlacklistedItems(List)
+// for set own slots to check
+checkItemsInsideInventory.setSlotsToCheck(int...);
+// or use this method
+checkItemsInsideInventory.setSlotsToCheck(List);
+final Map<Integer, ItemStack> map = checkItemsInsideInventory.getItemsExceptBottomBar( inventory, player,false);
 ```
