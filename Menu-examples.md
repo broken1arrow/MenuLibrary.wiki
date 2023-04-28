@@ -232,8 +232,8 @@ public class PagedMenu extends MenuHolder {
 }
 ```
 ### Make menu with buttons some update when have it open.
-Option to update buttons while the menu is open, works on both paged menu and normal menu. This example demonstrate in 
-paged menu, but it is works same way with one page also. 
+Option to update buttons while the menu is open, works on both with fill buttons and without. This example demonstrate in 
+with fill buttons menu, but it is works same way without fill buttons is used. 
 ```java
 
 public class MenuUpdateTime extends MenuHolder {
