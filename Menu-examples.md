@@ -79,24 +79,24 @@ public class PagedMenu extends MenuHolder {
 	private final MenuButton backButton;
 	private final MenuButton forward;
 	private final MenuButton previous;
-	private final MenuButton listOfObjects;
+	private final MenuButton listOfFillObjects;
+	private final MenuButton previousAndForward;
 
-	private final PreferenceSettingsRegisteryApi preferenceRegistery = PreferenceSettingsRegisteryApi.getInstance();
 
 	public PagedMenu(Player player) {
-		super(PreferenceSettingsRegisteryApi.getInstance().getPlayers(player));
-                setMenuSize(45);
+		super(new ArrayList<>(Bukkit.getOnlinePlayers()));
+		setMenuSize(45);
 		setTitle("players in party");
-                  // Witch slot you want to fill with items in.
-		setFillSpace(IntStream.rangeClosed(0, 35).boxed().collect(Collectors.toList()));
-	        // add this if you want players add or remove items from slots you set with setFillSpace().	
-	        //setSlotsYouCanAddItems();
+		// Witch slot you want to fill with items in.
+		setFillSpace("0-35");
+		// add this if you want players add or remove items from slots you set with setFillSpace().
+		//setSlotsYouCanAddItems();
 
 		removeAllPlayers = new MenuButton() {
 			@Override
 			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
-				player.closeInventory();
-				AOtherMenuClass.onMenuOpen(player);
+				// do something here
+
 			}
 
 			@Override
@@ -108,7 +108,9 @@ public class PagedMenu extends MenuHolder {
 		addPlayers = new MenuButton() {
 			@Override
 			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
-				player.closeInventory();
+				// do something here
+				//Two options to update, either all buttons or only this button.
+				updateButton(this);
 				updateButtons();
 			}
 
@@ -117,12 +119,28 @@ public class PagedMenu extends MenuHolder {
 				return null;
 			}
 		};
-           // Open menu befor this.
+		// Open menu befor this.
 		backButton = new MenuButton() {
 			@Override
 			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
 				//example code to run.
-				new MainGuiMenu().menuOpen(player);
+				//new MainGuiMenu().menuOpen(player);
+			}
+
+			@Override
+			public ItemStack getItem() {
+				return null;
+			}
+		};
+		previousAndForward = new MenuButton() {
+			@Override
+			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
+				if (click.isLeftClick()) {
+					previousPage();
+				} else {
+					nextPage();
+				}
+
 			}
 
 			@Override
@@ -133,7 +151,6 @@ public class PagedMenu extends MenuHolder {
 		previous = new MenuButton() {
 			@Override
 			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
-
 				if (click.isLeftClick()) {
 					previousPage();
 				}
@@ -159,16 +176,16 @@ public class PagedMenu extends MenuHolder {
 			}
 		};
 
-		listOfObjects = new MenuButton() {
+		listOfFillObjects = new MenuButton() {
 
 			@Override
 			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
 
 				if (object instanceof UUID) {
-				
-     // your code here
-			}
-	
+
+					// your code here
+				}
+
 
 			}
 
@@ -180,10 +197,9 @@ public class PagedMenu extends MenuHolder {
 			@Override
 			public ItemStack getItem(Object object) {
 
-				if (object instanceof UUID) {
-					return ItemUtily.createItemStack(GuiTempletsYaml.getIcon("PartylistMenu", "Players_List", (UUID) object),
-							GuiTempletsYaml.getDisplayName("PartylistMenu", "Players_List", Bukkit.getOfflinePlayer((UUID) object).getName()),
-							GuiTempletsYaml.getLore("PartylistMenu", "Players_List"));
+				if (object instanceof Player) {
+					return CreateItemStack.of(SkullCreator.itemFromUuid((( Player) object).getUniqueId()),
+							String.valueOf(object),new ArrayList<>()).makeItemStack();
 				}
 				return null;
 			}
@@ -194,16 +210,16 @@ public class PagedMenu extends MenuHolder {
 
 	@Override
 	public MenuButton getFillButtonAt(Object o) {
-		return listOfObjects;
+		return listOfFillObjects;
 	}
 
 	@Override
 	public MenuButton getButtonAt(int slot) {
 
-                if (slot == 36)
-	                return removeAllPlayers;
-                if (slot == 37)
-	                return addPlayers;
+		if (slot == 36)
+			return removeAllPlayers;
+		if (slot == 37)
+			return addPlayers;
 		if (slot == 38)
 			return forward;
 		if (slot == 35)
@@ -223,14 +239,14 @@ public class MenuUpdateTime extends MenuHolder {
 
 	private final MenuButton examplebutton;
 	private final MenuButton examplebutton1;
-	private final MenuButton examplebutton2;
 	private final MenuButton exampleFillSlots;
 	private final MenuButton forward;
 	private final MenuButton previous;
 
 	public MenuUpdateTime() {
-		super(inventoryMain.getInstance().getMobList().getEntityTypeList(""));
-		setFillSpace(IntStream.rangeClosed(9, 27).boxed().collect(Collectors.toList()));
+		super(new ArrayList<>(Bukkit.getOnlinePlayers()));
+		// Witch slot you want to fill with items in.
+		setFillSpace("9-27");
 		setMenuSize(45);
 		setTitle("menu titel");
 		setUpdateTime(5);
@@ -262,27 +278,6 @@ public class MenuUpdateTime extends MenuHolder {
 			}
 		};
 
-		examplebutton2 = new MenuButton() {
-			@Override
-			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
-				//stuff you want to execute here, when clicking on item.
-			}
-
-			@Override
-			public long updateTime() {
-				return 1;
-			}
-
-			@Override
-			public boolean updateButton() {
-				return true;
-			}
-
-			@Override
-			public ItemStack getItem() {
-				return new ItemStack(Material.CHORUS_FRUIT);
-			}
-		};
 		exampleFillSlots = new MenuButton() {
 			@Override
 			public void onClickInsideMenu(Player player, Inventory menu, ClickType click, ItemStack clickedItem, Object object) {
@@ -290,19 +285,26 @@ public class MenuUpdateTime extends MenuHolder {
 			}
 
 			@Override
-			public long updateTime() {
-				return 4;
+			public long setUpdateTime() {
+				return 2;
 			}
 
 			@Override
-			public boolean updateButton() {
+			public boolean shouldUpdateButtons() {
 				return true;
 			}
 
 			@Override
 			public ItemStack getItem(Object object) {
-				if (object instanceof EntityType) {
-					ItemStack itemStack = new ItemStack(inventoryMain.getInstance().getMobList().makeSpawnEggs((EntityType) object));
+				if (object instanceof Player) {
+					LocalDateTime myObj = LocalDateTime.now();
+					ItemStack itemStack = CreateItemStack.of(SkullCreator.itemFromUuid(((Player) object).getUniqueId()),
+							String.valueOf(object), new ArrayList<>()).makeItemStack();
+					DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("HH:mm:ss");
+					String formattedDate = myObj.format(myFormatObj);
+					ItemMeta meta = itemStack.getItemMeta();
+					meta.setDisplayName(object + " " + formattedDate);
+					itemStack.setItemMeta(meta);
 					return itemStack;
 				}
 				return null;
@@ -355,8 +357,6 @@ public class MenuUpdateTime extends MenuHolder {
 			return examplebutton;
 		if (slot == 5)
 			return examplebutton1;
-		if (slot == 7)
-			return examplebutton2;
 		if (slot == 42)
 			return forward;
 		if (slot == 38)
