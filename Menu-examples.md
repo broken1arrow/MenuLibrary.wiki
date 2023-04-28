@@ -69,7 +69,7 @@ public class MainMenu extends MenuHolder {
 	}
 }
 ```
-### Make severalpage menu
+### Make several pages menu
 
 ```java
 public class PagedMenu extends MenuHolder {
@@ -232,7 +232,8 @@ public class PagedMenu extends MenuHolder {
 }
 ```
 ### Make menu with buttons some update when have it open.
-Option to update buttons while the menu is open, works on both paged menu and normal menu.
+Option to update buttons while the menu is open, works on both paged menu and normal menu. This example demonstrate in 
+paged menu, but it is works same way with one page also. 
 ```java
 
 public class MenuUpdateTime extends MenuHolder {
